@@ -1,5 +1,3 @@
-[![Pulls on DockerHub](https://img.shields.io/docker/pulls/goosews/watcher.svg?style=for-the-badge&label=DockerHub%20pulls&logo=docker)](https://hub.docker.com/r/goosews/watcher)
-[![Stars on DockerHub](https://img.shields.io/docker/stars/goosews/watcher.svg?style=for-the-badge&label=DockerHub%20stars&logo=docker)](https://hub.docker.com/r/goosews/watcher)
 [![Stars on GitHub](https://img.shields.io/github/stars/goose-ws/watcher.svg?style=for-the-badge&label=GitHub%20Stars&logo=github)](https://github.com/goose-ws/watcher)
 
 ## About
@@ -12,7 +10,7 @@ If you run in to any trouble, please create an issue on [GitHub](https://github.
 
 Docker run command:
 
-`docker run --name watcher -v /path/to/data:/data -v /dir1/to/watch:/watch/dir1 -v /dir2/to/watch:/watch/dir2 goosews/watcher:latest`
+`docker run --name watcher -v /path/to/data:/data -v /dir1/to/watch:/watch/dir1 -v /dir2/to/watch:/watch/dir2 ghcr.io/goose-ws/watcher:latest`
 
 Docker compose:
 
@@ -25,7 +23,7 @@ services:
             - '/path/to/data:/data'
             - '/dir1/to/watch:/watch/dir1'
             - '/dir2/to/watch:/watch/dir2'
-        image: 'goosews/watcher:latest'
+        image: 'ghcr.io/goose-ws/watcher:latest'
 ```
 
 The first time you run it, it will drop a `watcher.ini.example` file in your `/data` directory. Edit that file to your needs, then re-start the container.

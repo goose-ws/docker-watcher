@@ -1,7 +1,9 @@
 FROM alpine:3.21
 
+COPY requirements.txt /requirements.txt
+
 RUN apk add --no-cache py3-pip bash dumb-init \
-    && pip3 install --break-system-packages fs-watcher==1.0.11 pyasyncore
+    && pip3 install --break-system-packages -r /requirements.txt
 
 ADD entrypoint.sh /
 ADD healthcheck.sh /

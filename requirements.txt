@@ -1,0 +1,2 @@
+fs-watcher==1.0.11
+pyasyncore
