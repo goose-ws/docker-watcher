@@ -1,15 +1,16 @@
 #!/bin/bash
+set -e
 
 trap stop SIGTERM SIGQUIT SIGINT SIGHUP ERR SIGKILL
 
 stop () {
-    /usr/bin/watcher -c /data/watcher.ini stop
+    watcher -c /data/watcher.ini stop
 }
 
 start () {
 if [[ ! -d "/data" ]]; then
     echo "Please mount a /data directory"
-    exit 0
+    exit 1
 elif [[ ! -e "/data/watcher.ini" ]]; then
     echo "; ----------------------
 ; General Settings
@@ -122,11 +123,11 @@ uid=
 ; The command to run when 'command' return code is not equal to 0.
 ; Using is the same as 'action_on_success'.
 ;action_on_failure=echo \$output | mutt -s \"watcher job \$job on \$host failed\" root" > /data/watcher.ini.example
-    echo "Please edit the default 'watcher.ini.example' file to your need, rename it to "watcher.ini", and restart the container."
+    echo "Please edit the default 'watcher.ini.example' file to your need, rename it to \"watcher.ini\", and restart the container."
     exit 0
 else
     echo "Starting watcher..."
-    /usr/bin/watcher -c /data/watcher.ini -v start
+    watcher -c /data/watcher.ini -v start
     while [[ ! -e /data/watcher.log ]]; do
         sleep 1
     done
