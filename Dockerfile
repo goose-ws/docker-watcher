@@ -1,4 +1,4 @@
-FROM alpine:3.23
+FROM alpine:3.24
 
 RUN apk add --no-cache py3-pip bash dumb-init \
     && pip3 install --break-system-packages fs-watcher==1.0.11 pyasyncore
